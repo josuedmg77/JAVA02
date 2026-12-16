@@ -2,8 +2,8 @@
  {
   "tipoArchivo"     :"JSON",
   "nombreArchivo"   :"datos.json",
-  "tipoSalida"      :"HTML"
-  "nombreArchivoHTML" :"lista.html"
+  "tipoSalida"      :"Ventana",
+  "nombreArchivoHTML" :"lista.html",
   "nombrePlantillaHTML": "plantillaHTML.txt"
  }
 ]

@@ -1,5 +1,8 @@
+C:\progs\JAVA02\farmacia\src\main\java\vic\aplicacion\ConfiguracionFactory.java
 C:\progs\JAVA02\farmacia\src\main\java\vic\aplicacion\MedicinaRepositorioFactory.java
+C:\progs\JAVA02\farmacia\src\main\java\vic\aplicacion\MedicinaSalidaFactory.java
 C:\progs\JAVA02\farmacia\src\main\java\vic\App.java
+C:\progs\JAVA02\farmacia\src\main\java\vic\dominio\Configuracion.java
 C:\progs\JAVA02\farmacia\src\main\java\vic\dominio\Medicina.java
 C:\progs\JAVA02\farmacia\src\main\java\vic\infraestructura\MedicinaRepositorio.java
 C:\progs\JAVA02\farmacia\src\main\java\vic\infraestructura\MedicinaRepositorioJSON.java
@@ -7,3 +10,4 @@ C:\progs\JAVA02\farmacia\src\main\java\vic\infraestructura\MedicinaRepositorioTX
 C:\progs\JAVA02\farmacia\src\main\java\vic\presentacion\MedicinaConsola.java
 C:\progs\JAVA02\farmacia\src\main\java\vic\presentacion\MedicinaHTML.java
 C:\progs\JAVA02\farmacia\src\main\java\vic\presentacion\MedicinaSalida.java
+C:\progs\JAVA02\farmacia\src\main\java\vic\presentacion\MedicinaVentana.java
