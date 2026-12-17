@@ -1,3 +1,4 @@
+vic\presentacion\MedicinaFormulario.class
 vic\App.class
 vic\presentacion\MedicinaVentana.class
 vic\presentacion\MedicinaSalida.class
@@ -10,4 +11,5 @@ vic\aplicacion\MedicinaSalidaFactory.class
 vic\dominio\Configuracion.class
 vic\presentacion\MedicinaHTML.class
 vic\infraestructura\MedicinaRepositorioTXT.class
+vic\presentacion\MedicinaTabla.class
 vic\infraestructura\MedicinaRepositorioJSON.class

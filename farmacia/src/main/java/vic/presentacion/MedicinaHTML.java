@@ -4,19 +4,21 @@ import vic.dominio.Medicina;
 import java.util.List;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import vic.aplicacion.ConfiguracionFactory;
+import vic.dominio.Configuracion;
 import java.nio.charset.StandardCharsets;
 
 public class MedicinaHTML implements MedicinaSalida {
 
-    @Override
+   @Override
     public void show(List<Medicina> lista) {
         String tabla = "<table>";
         for (Medicina medicina : lista) {
-            String código = medicina.getCodigo();
+            String codigo = medicina.getCodigo();
             String nombre = medicina.getNombre();
             String laboratorio = medicina.getLaboratorio();
             String fila = "<tr>";
-            fila += "<td>" + código + "</td>";
+            fila += "<td>" + codigo + "</td>";
             fila += "<td>" + nombre + "</td>";
             fila += "<td>" + laboratorio + "</td>";
             fila += "</tr>";
@@ -25,11 +27,15 @@ public class MedicinaHTML implements MedicinaSalida {
         tabla += "</table>";
 
         try {
-            String plantilla = Files.readString(Path.of("plantillaHtml.txt"));
+            Configuracion config =  ConfiguracionFactory.get();
+            System.out.println(" --> " + config.getNombrePlantillaHTML());
+            System.out.println(" --> " + config.getNombreArchivoHTML());
+            System.out.println(" --> Abriendo archivo de plantilla");
+            String plantilla = Files.readString(Path.of(config.getNombrePlantillaHTML()));
             plantilla = plantilla.replace("</ListaMedicinas>", tabla);
-            Files.writeString(Path.of("salida.html"), plantilla, StandardCharsets.UTF_8);
+            Files.writeString(Path.of(config.getNombreArchivoHTML()), plantilla, StandardCharsets.UTF_8);
         } catch (Exception e) {
-            String mensaje = "Error al generar archivo de salida HTML";
+            String mensaje = "Error al generar archivos de salida HTML";
             throw new RuntimeException(mensaje, e);
         }
     }

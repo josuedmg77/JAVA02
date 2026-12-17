@@ -1,9 +1,9 @@
 package vic.presentacion;
 
-import vic.dominio.Medicina;
+import java.awt.BorderLayout; // <-- Agrega este import
 import java.util.List;
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import vic.dominio.Medicina;
 
 public class MedicinaVentana implements MedicinaSalida {
     // Atributos
@@ -30,22 +30,14 @@ public class MedicinaVentana implements MedicinaSalida {
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLocationRelativeTo(null);
 
-        // Configurar tabla
-        String[] columnas = {"Codigo", "Medicina", "Laboratorio"};
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        // Agregar formulario arriba
+        MedicinaFormulario formulario = new MedicinaFormulario();
+        ventana.add(formulario.getPanel(), BorderLayout.WEST);
 
-        for (Medicina medicina : lista) {
-            Object[] fila = {
-                medicina.getCodigo(),
-                medicina.getNombre(),
-                medicina.getLaboratorio()
-            };
-            modelo.addRow(fila);
-        }
+        // Agregar tabla medicina en el centro
+        MedicinaTabla tabla = new MedicinaTabla(lista);
+        ventana.add(tabla.getPane(), BorderLayout.CENTER);
 
-        JTable tabla = new JTable(modelo);
-        JScrollPane panel = new JScrollPane(tabla);
-        ventana.add(panel);
         ventana.setVisible(true);
     }
 }
